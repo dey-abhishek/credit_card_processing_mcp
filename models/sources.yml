@@ -1,0 +1,213 @@
+version: 2
+
+sources:
+  - name: raw_credit_card_data
+    description: "Raw credit card payment processing data sources"
+    schema: bronze
+    tables:
+      - name: transactions
+        description: "Raw credit card transaction data"
+        columns:
+          - name: transaction_id
+            description: "Unique transaction identifier"
+            tests:
+              - unique
+              - not_null
+          - name: merchant_id
+            description: "Merchant identifier"
+          - name: card_number
+            description: "Masked credit card number"
+          - name: transaction_amount
+            description: "Transaction amount"
+          - name: transaction_date
+            description: "Transaction date and time"
+          - name: transaction_type
+            description: "Type of transaction (sale, refund, reversal, etc.)"
+          - name: status
+            description: "Transaction status"
+          - name: currency_code
+            description: "Currency code (USD, EUR, etc.)"
+
+      - name: statements
+        description: "Credit card statement data"
+        columns:
+          - name: statement_id
+            description: "Unique statement identifier"
+            tests:
+              - unique
+              - not_null
+          - name: card_number
+            description: "Masked credit card number"
+          - name: statement_date
+            description: "Statement date"
+          - name: opening_balance
+            description: "Opening balance"
+          - name: closing_balance
+            description: "Closing balance"
+
+      - name: balances
+        description: "Credit card balance data"
+        columns:
+          - name: balance_id
+            description: "Unique balance identifier"
+            tests:
+              - unique
+              - not_null
+          - name: card_number
+            description: "Masked credit card number"
+          - name: balance_date
+            description: "Balance date"
+          - name: current_balance
+            description: "Current balance"
+          - name: available_credit
+            description: "Available credit"
+
+      - name: limits
+        description: "Credit card limit data"
+        columns:
+          - name: limit_id
+            description: "Unique limit identifier"
+            tests:
+              - unique
+              - not_null
+          - name: card_number
+            description: "Masked credit card number"
+          - name: credit_limit
+            description: "Credit limit amount"
+          - name: effective_date
+            description: "Effective date of the limit"
+
+      - name: rewards
+        description: "Credit card rewards data"
+        columns:
+          - name: reward_id
+            description: "Unique reward identifier"
+            tests:
+              - unique
+              - not_null
+          - name: card_number
+            description: "Masked credit card number"
+          - name: reward_points
+            description: "Reward points earned"
+          - name: reward_date
+            description: "Reward date"
+          - name: reward_type
+            description: "Type of reward"
+
+      - name: interest_rates
+        description: "Credit card interest rate data"
+        columns:
+          - name: rate_id
+            description: "Unique rate identifier"
+            tests:
+              - unique
+              - not_null
+          - name: card_number
+            description: "Masked credit card number"
+          - name: interest_rate
+            description: "Annual interest rate (APR)"
+          - name: effective_date
+            description: "Effective date of the rate"
+
+      - name: fees
+        description: "Credit card fee data"
+        columns:
+          - name: fee_id
+            description: "Unique fee identifier"
+            tests:
+              - unique
+              - not_null
+          - name: card_number
+            description: "Masked credit card number"
+          - name: fee_type
+            description: "Type of fee (late, annual, etc.)"
+          - name: fee_amount
+            description: "Fee amount"
+          - name: fee_date
+            description: "Fee date"
+
+      - name: payments
+        description: "Credit card payment data"
+        columns:
+          - name: payment_id
+            description: "Unique payment identifier"
+            tests:
+              - unique
+              - not_null
+          - name: card_number
+            description: "Masked credit card number"
+          - name: payment_amount
+            description: "Payment amount"
+          - name: payment_date
+            description: "Payment date"
+          - name: payment_method
+            description: "Payment method"
+
+      - name: disputes
+        description: "Credit card dispute data"
+        columns:
+          - name: dispute_id
+            description: "Unique dispute identifier"
+            tests:
+              - unique
+              - not_null
+          - name: transaction_id
+            description: "Related transaction identifier"
+          - name: card_number
+            description: "Masked credit card number"
+          - name: dispute_reason
+            description: "Reason for dispute"
+          - name: dispute_date
+            description: "Dispute date"
+          - name: dispute_status
+            description: "Dispute status"
+
+      - name: returns
+        description: "Credit card return data"
+        columns:
+          - name: return_id
+            description: "Unique return identifier"
+            tests:
+              - unique
+              - not_null
+          - name: transaction_id
+            description: "Original transaction identifier"
+          - name: return_amount
+            description: "Return amount"
+          - name: return_date
+            description: "Return date"
+
+      - name: refunds
+        description: "Credit card refund data"
+        columns:
+          - name: refund_id
+            description: "Unique refund identifier"
+            tests:
+              - unique
+              - not_null
+          - name: transaction_id
+            description: "Original transaction identifier"
+          - name: refund_amount
+            description: "Refund amount"
+          - name: refund_date
+            description: "Refund date"
+          - name: refund_reason
+            description: "Reason for refund"
+
+      - name: reversals
+        description: "Credit card reversal data"
+        columns:
+          - name: reversal_id
+            description: "Unique reversal identifier"
+            tests:
+              - unique
+              - not_null
+          - name: transaction_id
+            description: "Original transaction identifier"
+          - name: reversal_amount
+            description: "Reversal amount"
+          - name: reversal_date
+            description: "Reversal date"
+          - name: reversal_reason
+            description: "Reason for reversal"
+

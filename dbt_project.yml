@@ -1,0 +1,53 @@
+name: 'credit_card_payment_processing'
+version: '1.0.0'
+config-version: 2
+
+profile: 'credit_card_payment_processing'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  credit_card_payment_processing:
+    +materialized: table
+    +databricks_cluster_by: auto
+    sources:
+      +schema: bronze
+    staging:
+      +schema: silver
+      +materialized: view
+    intermediate:
+      +schema: silver
+      +materialized: view
+    marts:
+      payment_processing:
+        +schema: gold
+        +materialized: table
+        +databricks_cluster_by: auto
+      payment_reconciliation:
+        +schema: gold
+        +materialized: table
+        +databricks_cluster_by: auto
+      payment_settlement:
+        +schema: gold
+        +materialized: table
+        +databricks_cluster_by: auto
+      payment_analytics:
+        +schema: gold
+        +materialized: table
+        +databricks_cluster_by: auto
+
+vars:
+  payment_processing:
+    batch_size: 1000
+    reconciliation_window_days: 7
+

@@ -1,0 +1,25 @@
+credit_card_payment_processing:
+  target: dev
+  outputs:
+    dev:
+      type: databricks
+      catalog: ad_demo_catalog
+      schema: bronze
+      host: "{{ env_var('DATABRICKS_HOST', 'e2-demo-field-eng.cloud.databricks.com') }}"
+      http_path: "{{ env_var('DATABRICKS_HTTP_PATH') }}"
+      token: "{{ env_var('DATABRICKS_TOKEN') }}"
+      connect_timeout: 60
+      connect_retries: 5
+      threads: 1
+      
+    prod:
+      type: databricks
+      catalog: ad_demo_catalog
+      schema: bronze
+      host: "{{ env_var('DATABRICKS_HOST', 'e2-demo-field-eng.cloud.databricks.com') }}"
+      http_path: "{{ env_var('DATABRICKS_HTTP_PATH') }}"
+      token: "{{ env_var('DATABRICKS_TOKEN') }}"
+      connect_timeout: 60
+      connect_retries: 5
+      threads: 1
+
